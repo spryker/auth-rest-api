@@ -1,0 +1,52 @@
+resource:
+    name: IdentityProviders
+    shortName: identity-providers
+    description: 'External identity providers that customers can sign in with through the Storefront API.'
+
+    paginationEnabled: false
+
+    operations:
+        - type: GetCollection
+          uriTemplate: '/identity-providers'
+          provider: Spryker\Glue\AuthRestApi\Api\Storefront\Provider\IdentityProvidersStorefrontProvider
+          description: 'Lists the identity providers that are enabled for the Storefront API in the current store.'
+          openapiContext:
+              responses:
+                  200:
+                      description: 'Identity providers enabled for the Storefront API in the current store.'
+
+        - type: Get
+          uriTemplate: '/identity-providers/{identityProvider}'
+          provider: Spryker\Glue\AuthRestApi\Api\Storefront\Provider\IdentityProvidersStorefrontProvider
+          description: 'Returns one identity provider that is enabled for the Storefront API in the current store.'
+          uriVariables:
+              identityProvider:
+                  fromClass: IdentityProvidersStorefrontResource
+                  identifiers: [name]
+          openapiContext:
+              responses:
+                  200:
+                      description: 'Identity provider enabled for the Storefront API in the current store.'
+                  404:
+                      description: 'The identity provider is not enabled for the Storefront API in this store (code 006).'
+                      codes:
+                          - code: '006'
+                            description: 'Identity provider not found.'
+
+    properties:
+        name:
+            type: string
+            identifier: true
+            writable: false
+            readable: true
+            description: 'Identifier of the identity provider; use it in the sign-in paths.'
+            openapiContext:
+                example: 'sso_api_keycloak'
+
+        linkText:
+            type: string
+            writable: false
+            readable: true
+            description: 'Label for the sign-in button.'
+            openapiContext:
+                example: 'Sign in with Keycloak'

@@ -36,6 +36,14 @@ class AuthRestApiConfig extends AbstractBundleConfig
     public const RESOURCE_REFRESH_TOKENS = 'refresh-tokens';
 
     /**
+     * Specification:
+     * - Resource type of the authorization request of an external identity provider; also its synthetic identifier.
+     *
+     * @api
+     */
+    public const string RESOURCE_IDENTITY_PROVIDER_AUTHORIZATION_REQUESTS = 'identity-provider-authorization-requests';
+
+    /**
      * @api
      *
      * @var string
@@ -104,6 +112,22 @@ class AuthRestApiConfig extends AbstractBundleConfig
      * @var string
      */
     public const RESPONSE_CODE_ANONYMOUS_USER_WITH_ACCESS_TOKEN = '005';
+
+    /**
+     * Specification:
+     * - Error code returned when the identity provider is not enabled for the Storefront API in the current store.
+     *
+     * @api
+     */
+    public const string RESPONSE_CODE_IDENTITY_PROVIDER_NOT_FOUND = '006';
+
+    /**
+     * Specification:
+     * - Error code returned when the redirect URI is not an approved redirect URI of the identity provider.
+     *
+     * @api
+     */
+    public const string RESPONSE_CODE_REDIRECT_URI_NOT_APPROVED = '007';
 
     /**
      * @api

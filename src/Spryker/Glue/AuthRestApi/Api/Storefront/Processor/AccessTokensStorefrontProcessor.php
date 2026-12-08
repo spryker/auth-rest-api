@@ -14,17 +14,14 @@ use Generated\Shared\Transfer\OauthRequestTransfer;
 use Spryker\ApiPlatform\State\Processor\AbstractStorefrontProcessor;
 use Spryker\Client\AuthRestApi\AuthRestApiClientInterface;
 use Spryker\Glue\AuthRestApi\Api\Storefront\Exception\AuthRestApiExceptionFactory;
+use Spryker\Glue\AuthRestApi\Api\Storefront\Reader\AnonymousCustomerReferenceReaderInterface;
 use Spryker\Glue\AuthRestApi\AuthRestApiConfig;
 
 class AccessTokensStorefrontProcessor extends AbstractStorefrontProcessor
 {
-    /**
-     * @uses \Spryker\Shared\PersistentCart\PersistentCartConfig::PERSISTENT_CART_ANONYMOUS_PREFIX
-     */
-    protected const string ANONYMOUS_CUSTOMER_REFERENCE_PREFIX = 'anonymous:';
-
     public function __construct(
         protected AuthRestApiClientInterface $authRestApiClient,
+        protected AnonymousCustomerReferenceReaderInterface $anonymousCustomerReferenceReader,
         protected AuthRestApiExceptionFactory $exceptionFactory = new AuthRestApiExceptionFactory(),
     ) {
     }
@@ -45,7 +42,7 @@ class AccessTokensStorefrontProcessor extends AbstractStorefrontProcessor
             // the customer reference stored on the guest quote — see
             // CartsRestApi\Plugin\ControllerBeforeAction\SetAnonymousCustomerIdControllerBeforeActionPlugin
             // which fulfils the same role on the legacy Glue stack.
-            ->setCustomerReference($this->resolveAnonymousCustomerReference());
+            ->setCustomerReference($this->anonymousCustomerReferenceReader->findAnonymousCustomerReference($this->getRequest()));
 
         $oauthResponseTransfer = $this->authRestApiClient->createAccessToken($oauthRequestTransfer);
 
@@ -60,18 +57,5 @@ class AccessTokensStorefrontProcessor extends AbstractStorefrontProcessor
         $resource->idCompanyUser = $oauthResponseTransfer->getIdCompanyUser();
 
         return $resource;
-    }
-
-    protected function resolveAnonymousCustomerReference(): ?string
-    {
-        $anonymousCustomerUniqueId = $this->getRequest()
-            ->headers
-            ->get(AuthRestApiConfig::HEADER_ANONYMOUS_CUSTOMER_UNIQUE_ID);
-
-        if ($anonymousCustomerUniqueId === null) {
-            return null;
-        }
-
-        return static::ANONYMOUS_CUSTOMER_REFERENCE_PREFIX . $anonymousCustomerUniqueId;
     }
 }

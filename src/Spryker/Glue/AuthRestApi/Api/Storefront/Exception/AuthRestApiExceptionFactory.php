@@ -19,6 +19,10 @@ class AuthRestApiExceptionFactory
 
     protected const string ERROR_MESSAGE_REFRESH_FAILED = 'Failed to refresh token.';
 
+    protected const string ERROR_MESSAGE_IDENTITY_PROVIDER_NOT_FOUND = 'Identity provider not found.';
+
+    protected const string ERROR_MESSAGE_REDIRECT_URI_NOT_APPROVED = 'Redirect URI is not approved for this identity provider.';
+
     public function createInvalidLoginException(): GlueApiException
     {
         return new GlueApiException(
@@ -43,6 +47,24 @@ class AuthRestApiExceptionFactory
             Response::HTTP_FORBIDDEN,
             AuthRestApiConfig::RESPONSE_CODE_FORBIDDEN,
             AuthRestApiConfig::RESPONSE_DETAIL_MISSING_ACCESS_TOKEN,
+        );
+    }
+
+    public function createIdentityProviderNotFoundException(): GlueApiException
+    {
+        return new GlueApiException(
+            Response::HTTP_NOT_FOUND,
+            AuthRestApiConfig::RESPONSE_CODE_IDENTITY_PROVIDER_NOT_FOUND,
+            static::ERROR_MESSAGE_IDENTITY_PROVIDER_NOT_FOUND,
+        );
+    }
+
+    public function createRedirectUriNotApprovedException(): GlueApiException
+    {
+        return new GlueApiException(
+            Response::HTTP_UNPROCESSABLE_ENTITY,
+            AuthRestApiConfig::RESPONSE_CODE_REDIRECT_URI_NOT_APPROVED,
+            static::ERROR_MESSAGE_REDIRECT_URI_NOT_APPROVED,
         );
     }
 }

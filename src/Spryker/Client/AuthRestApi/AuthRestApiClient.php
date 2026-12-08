@@ -7,6 +7,12 @@
 
 namespace Spryker\Client\AuthRestApi;
 
+use Generated\Shared\Transfer\IdentityProviderAccessTokenRequestTransfer;
+use Generated\Shared\Transfer\IdentityProviderAccessTokenResponseTransfer;
+use Generated\Shared\Transfer\IdentityProviderAuthorizationRequestTransfer;
+use Generated\Shared\Transfer\IdentityProviderAuthorizationResponseTransfer;
+use Generated\Shared\Transfer\IdentityProviderCollectionTransfer;
+use Generated\Shared\Transfer\IdentityProviderCriteriaTransfer;
 use Generated\Shared\Transfer\OauthRequestTransfer;
 use Generated\Shared\Transfer\OauthResponseTransfer;
 use Spryker\Client\Kernel\AbstractClient;
@@ -28,5 +34,44 @@ class AuthRestApiClient extends AbstractClient implements AuthRestApiClientInter
     public function createAccessToken(OauthRequestTransfer $oauthRequestTransfer): OauthResponseTransfer
     {
         return $this->getFactory()->createAuthRestApiZedStub()->createAccessToken($oauthRequestTransfer);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     */
+    public function getIdentityProviderCollection(
+        IdentityProviderCriteriaTransfer $identityProviderCriteriaTransfer
+    ): IdentityProviderCollectionTransfer {
+        return $this->getFactory()
+            ->createAuthRestApiZedStub()
+            ->getIdentityProviderCollection($identityProviderCriteriaTransfer);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     */
+    public function createIdentityProviderAuthorizationRequest(
+        IdentityProviderAuthorizationRequestTransfer $identityProviderAuthorizationRequestTransfer
+    ): IdentityProviderAuthorizationResponseTransfer {
+        return $this->getFactory()
+            ->createAuthRestApiZedStub()
+            ->createIdentityProviderAuthorizationRequest($identityProviderAuthorizationRequestTransfer);
+    }
+
+    /**
+     * {@inheritDoc}
+     *
+     * @api
+     */
+    public function createIdentityProviderAccessToken(
+        IdentityProviderAccessTokenRequestTransfer $identityProviderAccessTokenRequestTransfer
+    ): IdentityProviderAccessTokenResponseTransfer {
+        return $this->getFactory()
+            ->createAuthRestApiZedStub()
+            ->createIdentityProviderAccessToken($identityProviderAccessTokenRequestTransfer);
     }
 }
